@@ -104,4 +104,3 @@ AI assistance helped me move through the full-stack work and troubleshoot setup 
 ## AI conversation record
 
 The Codex assessment conversation and its recorded tool activity are included in [`prompts/codex-session.jsonl`](prompts/codex-session.jsonl). Local file paths, database connection strings, and email addresses are redacted. Refresh this export after the final project changes and before creating the submission bundle so it includes the complete assessment conversation.
-

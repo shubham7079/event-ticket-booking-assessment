@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(USER)
+  bookings     Booking[]
+  createdAt    DateTime  @default(now())
+}
+
+model Event {
+  id             String    @id @default(uuid())
+  code           String    @unique
+  name           String
+  venue          String
+  category       String
+  startsAt       DateTime
+  price          Decimal   @db.Decimal(10, 2)
+  seatsAvailable Int
+  isDemoData     Boolean   @default(false)
+  priceIsStartingAt Boolean @default(false)
+  sourceUrl      String?
+  sourceCheckedAt DateTime?
+  bookings       Booking[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([startsAt])
+  @@index([category])
+}
+
+enum MovieStatus {
+  NOW_SHOWING
+  UPCOMING
+}
+
+model Movie {
+  id             String      @id @default(uuid())
+  code           String      @unique
+  title          String
+  city           String
+  releaseDate    DateTime?
+  status         MovieStatus @default(UPCOMING)
+  sourceUrl      String?
+  sourceCheckedAt DateTime?
+  isDemoData     Boolean     @default(true)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([city, status, releaseDate])
+}
+
+model Booking {
+  id         String        @id @default(uuid())
+  userId     String
+  eventId    String
+  tickets    Int
+  seatLabels String[]      @default([])
+  totalPrice Decimal       @db.Decimal(10, 2)
+  status     BookingStatus @default(CONFIRMED)
+  bookedAt   DateTime      @default(now())
+  user       User          @relation(fields: [userId], references: [id])
+  event      Event         @relation(fields: [eventId], references: [id])
+
+  @@index([userId, bookedAt])
+  @@index([eventId, status])
+}

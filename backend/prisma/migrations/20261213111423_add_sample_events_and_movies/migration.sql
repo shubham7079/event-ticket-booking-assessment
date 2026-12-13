@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Movie" ALTER COLUMN "sourceUrl" DROP NOT NULL,
+ALTER COLUMN "sourceCheckedAt" DROP NOT NULL,
+ALTER COLUMN "sourceCheckedAt" DROP DEFAULT;
